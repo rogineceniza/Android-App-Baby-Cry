@@ -1,0 +1,130 @@
+[
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_ic_baby_cry.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_baby_cry.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-mdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-mdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_ic_microphone.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_microphone.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-hdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_circle_green.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\circle_green.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_ic_recordings.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_recordings.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_fragment_monitor.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\fragment_monitor.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_circle_red.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\circle_red.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_ic_stop.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_stop.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\navigation_nav_graph.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\navigation\\nav_graph.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-hdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-hdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\drawable_circle_yellow.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\circle_yellow.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_fragment_settings.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_dialog_annotation.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\dialog_annotation.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-mdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "com.thesis.babycryapp-debug-65:/layout_activity_annotation.xml.flat",
+        "source": "com.thesis.babycryapp-main-67:/layout/activity_annotation.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_activity_annotation.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\activity_annotation.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_item_recording.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\item_recording.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\layout_fragment_recordings.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\fragment_recordings.xml"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\color_nav_item_color.xml.flat",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\color\\nav_item_color.xml"
+    }
+]

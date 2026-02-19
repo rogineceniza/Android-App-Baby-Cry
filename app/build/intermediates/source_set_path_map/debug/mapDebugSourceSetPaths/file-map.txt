@@ -1,0 +1,68 @@
+com.thesis.babycryapp-lifecycle-process-2.8.6-0 C:\Users\roger\.gradle\caches\transforms-4\02bbdd0df77daa8cdf9d2f490cdf11ea\transformed\lifecycle-process-2.8.6\res
+com.thesis.babycryapp-navigation-runtime-ktx-2.8.2-1 C:\Users\roger\.gradle\caches\transforms-4\0308e82451a1e0cc94d7deb4011263bf\transformed\navigation-runtime-ktx-2.8.2\res
+com.thesis.babycryapp-core-runtime-2.2.0-2 C:\Users\roger\.gradle\caches\transforms-4\069ed91c7ccd2c8c832f1f632fa6c185\transformed\core-runtime-2.2.0\res
+com.thesis.babycryapp-profileinstaller-1.3.1-3 C:\Users\roger\.gradle\caches\transforms-4\088cc9e8aaf77b799f87616582188212\transformed\profileinstaller-1.3.1\res
+com.thesis.babycryapp-constraintlayout-2.1.4-4 C:\Users\roger\.gradle\caches\transforms-4\0f0eb18556dd6ba622f1ee18c4834072\transformed\constraintlayout-2.1.4\res
+com.thesis.babycryapp-work-runtime-2.9.1-5 C:\Users\roger\.gradle\caches\transforms-4\145b9281bf3cea50c8225b8c38b9286f\transformed\work-runtime-2.9.1\res
+com.thesis.babycryapp-glide-4.16.0-6 C:\Users\roger\.gradle\caches\transforms-4\1521a68b56e12fc164675ac02890ab79\transformed\glide-4.16.0\res
+com.thesis.babycryapp-core-ktx-1.13.1-7 C:\Users\roger\.gradle\caches\transforms-4\19253b0bcb891180343f833fc0e2fdbd\transformed\core-ktx-1.13.1\res
+com.thesis.babycryapp-emoji2-1.3.0-8 C:\Users\roger\.gradle\caches\transforms-4\1bf26907caceafdbfe42e91689349faa\transformed\emoji2-1.3.0\res
+com.thesis.babycryapp-fragment-ktx-1.6.2-9 C:\Users\roger\.gradle\caches\transforms-4\1e814f55c7be2bc80d26395a01594a37\transformed\fragment-ktx-1.6.2\res
+com.thesis.babycryapp-cardview-1.0.0-10 C:\Users\roger\.gradle\caches\transforms-4\23118ffebea1ac8e8e61c5f3378a4a39\transformed\cardview-1.0.0\res
+com.thesis.babycryapp-appcompat-1.7.0-11 C:\Users\roger\.gradle\caches\transforms-4\26a20f9ffcaaf1e4f8d670f98f6451a2\transformed\appcompat-1.7.0\res
+com.thesis.babycryapp-lifecycle-viewmodel-release-12 C:\Users\roger\.gradle\caches\transforms-4\38c4c77612e545ceb5e79969b8d21bd6\transformed\lifecycle-viewmodel-release\res
+com.thesis.babycryapp-annotation-experimental-1.4.1-13 C:\Users\roger\.gradle\caches\transforms-4\3d7080cd9219d6dc8d6c595c7c99930b\transformed\annotation-experimental-1.4.1\res
+com.thesis.babycryapp-navigation-common-ktx-2.8.2-14 C:\Users\roger\.gradle\caches\transforms-4\40c6ba4b72fd2c62731dd3f3eda7df29\transformed\navigation-common-ktx-2.8.2\res
+com.thesis.babycryapp-lifecycle-viewmodel-ktx-2.8.6-15 C:\Users\roger\.gradle\caches\transforms-4\4feb3a018943463c33e4341fd887466f\transformed\lifecycle-viewmodel-ktx-2.8.6\res
+com.thesis.babycryapp-navigation-common-2.8.2-16 C:\Users\roger\.gradle\caches\transforms-4\5468306f314eaf805c9a8466da7bc176\transformed\navigation-common-2.8.2\res
+com.thesis.babycryapp-play-services-auth-21.2.0-17 C:\Users\roger\.gradle\caches\transforms-4\5509a2452284bad6a4a73f11dd7b1c4b\transformed\play-services-auth-21.2.0\res
+com.thesis.babycryapp-core-1.13.1-18 C:\Users\roger\.gradle\caches\transforms-4\5628a39966f0dcc8bc6177bafa81f929\transformed\core-1.13.1\res
+com.thesis.babycryapp-appcompat-resources-1.7.0-19 C:\Users\roger\.gradle\caches\transforms-4\5960ef94dc7ffa4d5fe90387d6a600b2\transformed\appcompat-resources-1.7.0\res
+com.thesis.babycryapp-room-ktx-2.6.1-20 C:\Users\roger\.gradle\caches\transforms-4\5d7f99965dc07c23e7c976cab347c2be\transformed\room-ktx-2.6.1\res
+com.thesis.babycryapp-lifecycle-livedata-2.8.6-21 C:\Users\roger\.gradle\caches\transforms-4\5e6b8a09176b5003eb8b25b28f1191ed\transformed\lifecycle-livedata-2.8.6\res
+com.thesis.babycryapp-slidingpanelayout-1.2.0-22 C:\Users\roger\.gradle\caches\transforms-4\5e879e69e9e5e916deb589272e6d1aa1\transformed\slidingpanelayout-1.2.0\res
+com.thesis.babycryapp-play-services-base-18.3.0-23 C:\Users\roger\.gradle\caches\transforms-4\60aec47adb9e1ad594c1341ae6c987a7\transformed\play-services-base-18.3.0\res
+com.thesis.babycryapp-savedstate-1.2.1-24 C:\Users\roger\.gradle\caches\transforms-4\61f028476c1b896cf52c5da283d4c413\transformed\savedstate-1.2.1\res
+com.thesis.babycryapp-lifecycle-livedata-ktx-2.8.6-25 C:\Users\roger\.gradle\caches\transforms-4\6bd8b2e948dae09c9e3fb0c39d5b7c07\transformed\lifecycle-livedata-ktx-2.8.6\res
+com.thesis.babycryapp-navigation-fragment-2.8.2-26 C:\Users\roger\.gradle\caches\transforms-4\6d6dcefd02e6d997899fa210843e34d8\transformed\navigation-fragment-2.8.2\res
+com.thesis.babycryapp-emoji2-views-helper-1.3.0-27 C:\Users\roger\.gradle\caches\transforms-4\7abe7130b7fc230c32ffdb783430686d\transformed\emoji2-views-helper-1.3.0\res
+com.thesis.babycryapp-navigation-ui-ktx-2.8.2-28 C:\Users\roger\.gradle\caches\transforms-4\7b0fd003802dd406a0815907d8d1b48e\transformed\navigation-ui-ktx-2.8.2\res
+com.thesis.babycryapp-drawerlayout-1.1.1-29 C:\Users\roger\.gradle\caches\transforms-4\7b840a14a420e818b47de9545bd9c0a3\transformed\drawerlayout-1.1.1\res
+com.thesis.babycryapp-lifecycle-livedata-core-ktx-2.8.6-30 C:\Users\roger\.gradle\caches\transforms-4\7e30f15c57f6eae32305b2d6f548498e\transformed\lifecycle-livedata-core-ktx-2.8.6\res
+com.thesis.babycryapp-work-runtime-ktx-2.9.1-31 C:\Users\roger\.gradle\caches\transforms-4\8a7a1938ac78b0e927890945539d1753\transformed\work-runtime-ktx-2.9.1\res
+com.thesis.babycryapp-activity-ktx-1.8.0-32 C:\Users\roger\.gradle\caches\transforms-4\8d226afdab38ecfc48fb17a06760a96b\transformed\activity-ktx-1.8.0\res
+com.thesis.babycryapp-datastore-preferences-release-33 C:\Users\roger\.gradle\caches\transforms-4\8eb12e5b99dbc89160d2d2cddfbbf583\transformed\datastore-preferences-release\res
+com.thesis.babycryapp-navigation-fragment-ktx-2.8.2-34 C:\Users\roger\.gradle\caches\transforms-4\9768d76ff43e746565ce5c1da84dc269\transformed\navigation-fragment-ktx-2.8.2\res
+com.thesis.babycryapp-activity-1.8.0-35 C:\Users\roger\.gradle\caches\transforms-4\9b37a07434f6b2c7d964cc3b9b688a8f\transformed\activity-1.8.0\res
+com.thesis.babycryapp-navigation-ui-2.8.2-36 C:\Users\roger\.gradle\caches\transforms-4\9bc2652612a6f131f997fa79293ffcb0\transformed\navigation-ui-2.8.2\res
+com.thesis.babycryapp-window-1.0.0-37 C:\Users\roger\.gradle\caches\transforms-4\9f0ade193cb28e64b6bb206b68e9b896\transformed\window-1.0.0\res
+com.thesis.babycryapp-coordinatorlayout-1.1.0-38 C:\Users\roger\.gradle\caches\transforms-4\a0b64ace77ba47efa474d32760a8af9d\transformed\coordinatorlayout-1.1.0\res
+com.thesis.babycryapp-material-1.12.0-39 C:\Users\roger\.gradle\caches\transforms-4\a59a2213b25b23b227f5c58e8e340cff\transformed\material-1.12.0\res
+com.thesis.babycryapp-room-runtime-2.6.1-40 C:\Users\roger\.gradle\caches\transforms-4\ac794a17b7e794b688f31e1512205e8a\transformed\room-runtime-2.6.1\res
+com.thesis.babycryapp-startup-runtime-1.1.1-41 C:\Users\roger\.gradle\caches\transforms-4\acc884d6b038e48fe761507e92dbfb4f\transformed\startup-runtime-1.1.1\res
+com.thesis.babycryapp-sqlite-framework-2.4.0-42 C:\Users\roger\.gradle\caches\transforms-4\aec8d2449b7f2bb3e07caac268fe4ec7\transformed\sqlite-framework-2.4.0\res
+com.thesis.babycryapp-datastore-core-release-43 C:\Users\roger\.gradle\caches\transforms-4\afc12ba7ce56f379f44a3c798386e411\transformed\datastore-core-release\res
+com.thesis.babycryapp-fragment-1.6.2-44 C:\Users\roger\.gradle\caches\transforms-4\b36da0e0bfd79f6e63818b22bcb32e5e\transformed\fragment-1.6.2\res
+com.thesis.babycryapp-datastore-release-45 C:\Users\roger\.gradle\caches\transforms-4\b38bfabdabb97293983c65ee4cf341d1\transformed\datastore-release\res
+com.thesis.babycryapp-hilt-work-1.2.0-46 C:\Users\roger\.gradle\caches\transforms-4\baebe482acdeb0e06907d0e7ab838cb0\transformed\hilt-work-1.2.0\res
+com.thesis.babycryapp-sqlite-2.4.0-47 C:\Users\roger\.gradle\caches\transforms-4\c3497103754dcd34597d9c74cb58c3a4\transformed\sqlite-2.4.0\res
+com.thesis.babycryapp-transition-1.5.0-48 C:\Users\roger\.gradle\caches\transforms-4\c5964f21634e696a64a22d911462911c\transformed\transition-1.5.0\res
+com.thesis.babycryapp-recyclerview-1.1.0-49 C:\Users\roger\.gradle\caches\transforms-4\ca2c87c47a0765642a5a35a516fa02aa\transformed\recyclerview-1.1.0\res
+com.thesis.babycryapp-savedstate-ktx-1.2.1-50 C:\Users\roger\.gradle\caches\transforms-4\ced9b8687382930aef737413275a9cd3\transformed\savedstate-ktx-1.2.1\res
+com.thesis.babycryapp-lifecycle-runtime-ktx-release-51 C:\Users\roger\.gradle\caches\transforms-4\d4c43e03dd129669838ae9b18dfab6d8\transformed\lifecycle-runtime-ktx-release\res
+com.thesis.babycryapp-navigation-runtime-2.8.2-52 C:\Users\roger\.gradle\caches\transforms-4\d6465b58d17afaa8b164191142dd1e10\transformed\navigation-runtime-2.8.2\res
+com.thesis.babycryapp-viewpager2-1.0.0-53 C:\Users\roger\.gradle\caches\transforms-4\d81c03b44c9cae73b1b9e226d19386ee\transformed\viewpager2-1.0.0\res
+com.thesis.babycryapp-lottie-6.5.2-54 C:\Users\roger\.gradle\caches\transforms-4\db7414c55e4d108bf75f8e1170a4f112\transformed\lottie-6.5.2\res
+com.thesis.babycryapp-play-services-basement-18.3.0-55 C:\Users\roger\.gradle\caches\transforms-4\dc82b6f489a13c50e77e3998574ab235\transformed\play-services-basement-18.3.0\res
+com.thesis.babycryapp-lifecycle-runtime-release-56 C:\Users\roger\.gradle\caches\transforms-4\e1a8f32d52973484ef43c07185d617c1\transformed\lifecycle-runtime-release\res
+com.thesis.babycryapp-lifecycle-viewmodel-savedstate-2.8.6-57 C:\Users\roger\.gradle\caches\transforms-4\e215d0d3ba9103ac146312e6822fdd82\transformed\lifecycle-viewmodel-savedstate-2.8.6\res
+com.thesis.babycryapp-core-splashscreen-1.0.1-58 C:\Users\roger\.gradle\caches\transforms-4\ec5c53bcca5ff419d99e00898ffa729b\transformed\core-splashscreen-1.0.1\res
+com.thesis.babycryapp-lifecycle-livedata-core-2.8.6-59 C:\Users\roger\.gradle\caches\transforms-4\faf51f2e22f9c8270fbb90e3855b7cb3\transformed\lifecycle-livedata-core-2.8.6\res
+com.thesis.babycryapp-lifecycle-service-2.8.6-60 C:\Users\roger\.gradle\caches\transforms-4\fe14e55eef88168eefd1c2aaf522f323\transformed\lifecycle-service-2.8.6\res
+com.thesis.babycryapp-pngs-61 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\build\generated\res\pngs\debug
+com.thesis.babycryapp-resValues-62 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\build\generated\res\resValues\debug
+com.thesis.babycryapp-packageDebugResources-63 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.thesis.babycryapp-packageDebugResources-64 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.thesis.babycryapp-debug-65 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.thesis.babycryapp-debug-66 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\src\debug\res
+com.thesis.babycryapp-main-67 C:\Users\roger\Pictures\Fil BC\Android App Baby Cry\app\src\main\res

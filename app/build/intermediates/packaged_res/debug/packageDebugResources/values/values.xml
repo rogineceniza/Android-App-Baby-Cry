@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_blue">#4F8EF7</color>
+    <color name="accent_green">#3DD68C</color>
+    <color name="accent_orange">#FF8C42</color>
+    <color name="accent_purple">#9B59B6</color>
+    <color name="accent_red">#FF5C5C</color>
+    <color name="accent_teal">#2EC4B6</color>
+    <color name="accent_yellow">#F4C542</color>
+    <color name="bg_dark">#0F1117</color>
+    <color name="card_bg">#1A1D27</color>
+    <color name="card_bg_accent">#1E2235</color>
+    <color name="colorAccent">#3DD68C</color>
+    <color name="colorPrimary">#4F8EF7</color>
+    <color name="colorPrimaryDark">#0F1117</color>
+    <color name="error_red">#FF4444</color>
+    <color name="nav_bg">#13151F</color>
+    <color name="nav_selected">#4F8EF7</color>
+    <color name="nav_unselected">#4A4E6A</color>
+    <color name="success_green">#3DD68C</color>
+    <color name="text_primary">#F0F2FF</color>
+    <color name="text_secondary">#8B8FA8</color>
+    <color name="warning_yellow">#F4C542</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">BabyCry Research</string>
+    <string name="calibrating">Calibrating</string>
+    <string name="default_web_client_id">78661538141-bbj1hgip7gj6jrbc53ao3j1eu4o72hcp.apps.googleusercontent.com</string>
+    <string name="monitoring">Monitoring</string>
+    <string name="nav_monitor">Monitor</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_settings">Settings</string>
+    <string name="recording">Recording</string>
+    <string name="research_email">bbyala25@gmail.com</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    <style name="BottomNavStyle" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/nav_bg</item>
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+    </style>
+    <style name="Theme.BabyCryResearch" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorPrimaryDark">@color/bg_dark</item>
+        <item name="colorAccent">@color/accent_green</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/nav_bg</item>
+        <item name="bottomNavigationStyle">@style/BottomNavStyle</item>
+    </style>
+    <style name="Theme.BabyCryResearch.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bg_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_baby_cry</item>
+        <item name="postSplashScreenTheme">@style/Theme.BabyCryResearch</item>
+    </style>
+</resources>

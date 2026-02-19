@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BabyCry Research</string>
+    <string name="monitoring">Monitoring</string>
+    <string name="recording">Recording</string>
+    <string name="calibrating">Calibrating</string>
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_monitor">Monitor</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Research team Gmail — parents share their BabyCry_Research folder with this account -->
+    <string name="research_email">bbyala25@gmail.com</string>
+
+    <!-- Web Client ID — used in GoogleSignInOptions.requestIdToken() -->
+    <string name="default_web_client_id">78661538141-bbj1hgip7gj6jrbc53ao3j1eu4o72hcp.apps.googleusercontent.com</string>
+
+    <!-- Android Client ID — registered with SHA-1: EB:76:17:15:B1:86:6D:77:06:75:61:AA:02:F6:9B:C8:ED:C8:DC:D1
+         Not used directly in code — Google Sign-In uses it automatically via package name + SHA-1 matching -->
+    <!-- android_client_id: 1021565797201-q168gbpsffb6heihvo786d02jhr1bjdh.apps.googleusercontent.com -->
+</resources>

@@ -1,0 +1,17 @@
+package com.thesis.babycryapp.ui.main;
+
+import dagger.hilt.InstallIn;
+import dagger.hilt.android.components.FragmentComponent;
+import dagger.hilt.codegen.OriginatingElement;
+import dagger.hilt.internal.GeneratedEntryPoint;
+import javax.annotation.processing.Generated;
+
+@OriginatingElement(
+    topLevelClass = MonitorFragment.class
+)
+@GeneratedEntryPoint
+@InstallIn(FragmentComponent.class)
+@Generated("dagger.hilt.android.processor.internal.androidentrypoint.InjectorEntryPointGenerator")
+public interface MonitorFragment_GeneratedInjector {
+  void injectMonitorFragment(MonitorFragment monitorFragment);
+}
