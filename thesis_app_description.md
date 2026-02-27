@@ -1,41 +1,50 @@
 # Mobile Application for Cry Signal Acquisition and Annotation
 
-## 3.1. System Architecture
-The mobile application is engineered following the **Model-View-ViewModel (MVVM)** architectural pattern, a robust design paradigm that enforces a clear separation of concerns between the user interface (UI) and the underlying business logic. This modular architecture is critical for ensuring the scalability, testability, and maintainability of the codebase throughout the research lifecycle.
+## 1. Project Overview
+This mobile application is a specialized tool developed for infant cry research, designed to facilitate the large-scale acquisition, annotation, and centralized storage of infant vocalizations in naturalistic environments. The primary objective is to bridge the gap between laboratory-collected data and real-world acoustic environments by providing caregivers with a high-fidelity, automated recording platform.
 
-### 3.1.1. Architectural Layers
-The system is stratified into three distinct layers:
-1.  **Presentation Layer (UI):** Comprising `Activity` and `Fragment` classes (e.g., `MonitorFragment`, `AnnotationActivity`), this layer is responsible solely for rendering the interface and capturing user interactions. It observes data exposed by the ViewModel using `LiveData` or `StateFlow`, ensuring the UI reacts automatically to state changes without direct coupling to data sources.
-2.  **Domain/Business Logic Layer (ViewModel):** The `ViewModel` acts as an intermediary, processing user actions and orchestrating data flow. It survives configuration changes (such as screen rotations) and manages the scope of asynchronous operations using Kotlin Coroutines.
-3.  **Data Layer (Repository Pattern):** The `RecordingRepository` serves as the single source of truth, abstracting the underlying data sources. It coordinates data transactions between the local persistent storage (Room Database) and the remote cloud service (Google Drive), providing a clean API to the rest of the application.
+The system serves as an end-to-end pipeline: it monitors audio in real-time, detects cry events through spectral analysis, allows for immediate ground-truth annotation by the user, and automatically synchronizes the data to a secure cloud repository for subsequent machine learning model development.
 
-Dependency injection is managed via **Hilt (Dagger)**, which automatically constructs and injects dependencies, reducing boilerplate code and facilitating unit testing by allowing mock objects to be easily substituted during validation.
+## 2. System Architecture
+The application is engineered using the **Model-View-ViewModel (MVVM)** architectural pattern, ensuring a modular and testable codebase.
 
-## 3.2. Data Acquisition Module
-The audio acquisition module is configured to capture high-fidelity signals optimized for speech and cry analysis:
-*   **Sampling Rate:** 16,000 Hz, preserving spectral content up to 8 kHz, which covers the fundamental frequency (F0) and essential formants of infant vocalisations.
-*   **Bit Depth:** 16-bit Pulse Code Modulation (PCM) for adequate dynamic range.
-*   **Format:** Uncompressed WAV (Waveform Audio File Format) to avoid compression artifacts that could degrade feature extraction quality.
+*   **Presentation Layer:** Developed using Kotlin and Android Jetpack Components (`Activities`, `Fragments`, `LiveData`).
+*   **Business Logic Layer:** The `ViewModel` manages UI state and orchestrates the recording lifecycle.
+*   **Data Layer:** Uses the **Repository Pattern** to abstract data sources. Local persistence is handled by **Room Database**, while remote synchronization is managed via the **Google Drive API**.
+*   **Dependency Injection:** Implemented through **Hilt (Dagger)** for robust dependency management and easier testing.
 
-A custom `WavWriter` component manages the raw PCM data stream, implementing a crash-recovery mechanism that can retrospectively repair corrupt file headers in the event of unexpected system termination.
+## 3. Data Acquisition and Signal Processing
+To ensure the collected audio is suitable for high-resolution acoustic analysis, the system implements a sophisticated signal acquisition pipeline.
 
-## 3.3. Real-time Event Detection Algorithm
-To enable continuous, battery-efficient monitoring without localized storage saturation, the application utilizes a custom event-detection algorithm.
-*   **Adaptive Noise Calibration:** Upon initialization, the system samples the ambient acoustic environment for 3 seconds to establish a dynamic noise floor baseline.
-*   **Circular Buffering:** A 2-second circular buffer continuously retains the most recent audio frames. When a cry event is triggered, this pre-buffer is instantly committed to the recording, ensuring the critical onset of the cry—often containing diagnostic discriminative features—is captured.
-*   **Spectral Validation:** The detection logic incorporates a simplified spectral energy check, verifying that significant signal energy exists within the **300 Hz – 2000 Hz** band, thereby distinguishing genuine cries from non-target impulsive noise sources (e.g., object drops, door slams).
+### 3.1. Audio Specifications
+The recording module is tuned to the specific acoustic characteristics of infant cries:
+*   **Sampling Rate:** 16,000 Hz (Standard for speech and neonatal vocalization analysis).
+*   **Bit Depth:** 16-bit Linear PCM (ensuring high dynamic range).
+*   **Channel:** Mono (optimized for single-mic smartphone input).
+*   **Format:** Uncompressed WAV, managed by a custom `WavWriter` that ensures file integrity even in the event of app interruption.
 
-## 3.4. Cloud Integration and Synchronization
-A critical component of the system is the robust, automated synchronization of collected data to a centralized cloud repository. This is achieved through a custom integration with the **Google Drive API**.
+### 3.2. Real-time Event Detection Engine
+To conserve battery and storage, the app does not record continuously. Instead, it runs a low-latency detection algorithm in the background:
 
-### 3.4.1. Authentication and Security
-The application leverages **Google Sign-In** for secure user authentication, obtaining OAuth 2.0 credentials to authorize API requests. This ensures that all data transmission occurs over encrypted HTTPS channels, maintaining the privacy and security of sensitive audio data in compliance with data protection standards.
+1.  **Adaptive Noise Floor Calibration:** Upon startup, the system establishes a 3-second baseline of ambient noise. It uses an **Exponential Moving Average (EMA)** to adaptively track fluctuations in the noise floor, ensuring detection remains sensitive in both quiet and moderately noisy rooms.
+2.  **Energy Thresholding:** The system calculates the **Root Mean Square (RMS)** energy of 30ms audio frames. A cry "candidate" is triggered when the energy exceeds the adaptive noise floor by a factor of 8.0.
+3.  **Frequency Sensitivity (Spectral Ratio):** To distinguish infant cries from other impulsive noises (like a dropping object), the system performs a simplified **Discrete Fourier Transform (DFT)**. It calculates the energy ratio within the **300 Hz – 2000 Hz** band, which corresponds to the fundamental frequency and first formants of most infant cries. A detection is only confirmed if at least 35% of the signal energy resides within this target frequency range.
+4.  **Circular Pre-buffering:** The app maintains a **2-second circular audio buffer** in RAM. When a cry is confirmed, this pre-buffer is prepended to the recording. This ensures the "onset" or first second of the cry—which contains critical diagnostic features—is never missed.
 
-### 3.4.2. Asynchronous Parsing and Upload
-To prevent network operations from blocking the main application thread or draining battery during poor connectivity, file uploads are managed by Android's **WorkManager** API. The `UploadWorker` class encapsulates the upload logic, providing several key reliability features:
-*   **Deferred Execution:** Uploads are queued and executed only when unmetered network conditions (Wi-Fi) are met, preventing unintended mobile data usage.
-*   **Exponential Backoff:** In the event of a transmission failure (e.g., transient network loss), the system automatically schedules retries with exponentially increasing delays, ensuring eventual consistency without overwhelming the network or device resources.
-*   **Drive Helper Interface:** A dedicated `GoogleDriveHelper` class manages the low-level interactions with the Drive REST API, handling MIME type resolution, folder hierarchy creation (automatically organizing files by device ID or date), and metadata tagging.
+## 4. Cloud Integration (Google Drive)
+A cornerstone of the research utility is the automated, secure data synchronization module.
 
-## 3.5. User Interface and Annotation
-The application features a specialized `AnnotationFragment` for in-situ data labeling. Immediately following a cry event, caregivers are notified to label the recording. This ground-truth labeling process attaches metadata (e.g., *Hunger, Pain, Discomfort*) directly to the recording's database entry, creating a richly annotated dataset essential for the subsequent training of supervised machine learning models.
+### 4.1. Secure Authentication
+The app integrates with **Google Sign-In** and **OAuth 2.0**, granting the app restricted access to the user's Google Drive. This eliminates the need for manual file transfers and ensures data privacy.
+
+### 4.2. Automated Folder Management
+Upon the first successful login, the `GoogleDriveHelper` automatically initializes a centralized research directory named **"BabyCry_Research"**. The system handles folder hierarchy creation, ensuring that recordings from different devices or time periods are organized systematically without user intervention.
+
+### 4.3. Background Synchronization via WorkManager
+Data uploading is handled as an asynchronous background task using the **Android WorkManager API**:
+*   **Reliability:** In cases of poor network connectivity, the system uses an **Exponential Backoff** strategy to retry uploads until they succeed.
+*   **Efficiency:** Uploads are configured with **Network Constraints**, meaning they typically only execute when the device is connected to an unmetered network (Wi-Fi) to save the user's mobile data.
+*   **Metadata Pairing:** Along with the WAV audio, the system uploads a paired **JSON metadata** file containing the device ID, timestamp, and user annotations, ensuring the dataset is fully structured upon arrival in the cloud.
+
+## 5. User-Guided Annotation
+Immediately following a detected event, the application prompts the caregiver via a non-intrusive notification to label the cry. The **Annotation Module** allows users to categorize the cry (e.g., *Hunger, Pain, Sleepiness, Discomfort*). This label is stored in the local Room database and later appended to the cloud-synced metadata, providing the "ground truth" labels necessary for training supervised classification models.
