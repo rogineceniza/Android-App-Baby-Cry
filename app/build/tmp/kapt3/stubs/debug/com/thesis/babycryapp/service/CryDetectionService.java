@@ -88,8 +88,11 @@ public final class CryDetectionService extends androidx.lifecycle.LifecycleServi
     public static final java.lang.String CHANNEL_MONITORING = "cry_monitoring_channel";
     @org.jetbrains.annotations.NotNull()
     public static final java.lang.String CHANNEL_ALERT = "cry_alert_channel";
+    @org.jetbrains.annotations.NotNull()
+    public static final java.lang.String CHANNEL_UPLOAD = "upload_success_channel";
     public static final int NOTIF_MONITORING = 1001;
     public static final int NOTIF_CRY_ALERT = 1002;
+    public static final int NOTIF_UPLOAD_SUCCESS = 1003;
     
     /**
      * WAV recording sample rate — 16 kHz is standard for speech/cry research
@@ -221,11 +224,19 @@ public final class CryDetectionService extends androidx.lifecycle.LifecycleServi
         return null;
     }
     
-    @kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0011X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0014X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0014X\u0086T\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u001b"}, d2 = {"Lcom/thesis/babycryapp/service/CryDetectionService$Companion;", "", "()V", "ACTION_START", "", "ACTION_STATE_CHANGED", "ACTION_STOP", "CANDIDATE_SAMPLE_RATES", "", "CHANNEL_ALERT", "CHANNEL_MONITORING", "EXTRA_AMPLITUDE", "EXTRA_CRY_SCORE", "EXTRA_NOISE_DB", "EXTRA_RECORDING_ID", "EXTRA_STATE", "NOTIF_CRY_ALERT", "", "NOTIF_MONITORING", "RMS_THRESHOLD", "", "STATE_CALIBRATING", "STATE_MONITORING", "STATE_RECORDING", "WAV_SAMPLE_RATE", "ZCR_MAX", "ZCR_MIN", "app_debug"})
+    @kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0002\b\t\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u0016\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u0004R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0012X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0012X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0004X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0012X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0016X\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0016X\u0086T\u00a2\u0006\u0002\n\u0000\u00a8\u0006\""}, d2 = {"Lcom/thesis/babycryapp/service/CryDetectionService$Companion;", "", "()V", "ACTION_START", "", "ACTION_STATE_CHANGED", "ACTION_STOP", "CANDIDATE_SAMPLE_RATES", "", "CHANNEL_ALERT", "CHANNEL_MONITORING", "CHANNEL_UPLOAD", "EXTRA_AMPLITUDE", "EXTRA_CRY_SCORE", "EXTRA_NOISE_DB", "EXTRA_RECORDING_ID", "EXTRA_STATE", "NOTIF_CRY_ALERT", "", "NOTIF_MONITORING", "NOTIF_UPLOAD_SUCCESS", "RMS_THRESHOLD", "", "STATE_CALIBRATING", "STATE_MONITORING", "STATE_RECORDING", "WAV_SAMPLE_RATE", "ZCR_MAX", "ZCR_MIN", "showUploadSuccessNotification", "", "context", "Landroid/content/Context;", "label", "app_debug"})
     public static final class Companion {
         
         private Companion() {
             super();
+        }
+        
+        /**
+         * Post an "Uploaded to Drive" notification from any context.
+         */
+        public final void showUploadSuccessNotification(@org.jetbrains.annotations.NotNull()
+        android.content.Context context, @org.jetbrains.annotations.NotNull()
+        java.lang.String label) {
         }
     }
     

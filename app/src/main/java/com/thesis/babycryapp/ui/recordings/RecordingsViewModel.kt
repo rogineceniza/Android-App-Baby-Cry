@@ -22,18 +22,12 @@ class RecordingsViewModel @Inject constructor(
 
     fun deleteRecording(recording: RecordingEntity) {
         viewModelScope.launch {
-            repository.deleteRecording(recording)
-        }
-    }
-
-    /**
-     * Immediately upload recording to Drive (updates status in DB).
-     */
-    fun uploadRecordingNow(recording: RecordingEntity) {
-        viewModelScope.launch {
-            // Set status to UPLOADING so UI reflects it immediately
-            // (Assumes repository.uploadRecording handles final success/failure status update)
-            repository.uploadRecording(recording)
+            try {
+                repository.deleteRecording(recording)
+            } catch (e: Exception) {
+                // Prevent unhandled exceptions from crashing the app
+                timber.log.Timber.e(e, "Failed to delete recording: ${recording.cryId}")
+            }
         }
     }
 }

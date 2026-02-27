@@ -18,6 +18,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.gson.Gson;
 import com.thesis.babycryapp.data.local.AppDatabase;
 import com.thesis.babycryapp.data.local.RecordingDao;
+import com.thesis.babycryapp.data.local.UploadCountStore;
 import com.thesis.babycryapp.data.remote.GoogleDriveHelper;
 import com.thesis.babycryapp.data.repository.RecordingRepository;
 import com.thesis.babycryapp.di.AppModule_ProvideDatabaseFactory;
@@ -459,20 +460,20 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
-
       static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
 
       static String com_thesis_babycryapp_ui_main_MainViewModel = "com.thesis.babycryapp.ui.main.MainViewModel";
 
-      @KeepFieldType
-      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
+      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
 
       @KeepFieldType
       RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
 
       @KeepFieldType
       MainViewModel com_thesis_babycryapp_ui_main_MainViewModel2;
+
+      @KeepFieldType
+      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
     }
   }
 
@@ -519,20 +520,20 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
+      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
 
       static String com_thesis_babycryapp_ui_main_MainViewModel = "com.thesis.babycryapp.ui.main.MainViewModel";
 
-      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
+      static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
 
       @KeepFieldType
-      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
+      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
 
       @KeepFieldType
       MainViewModel com_thesis_babycryapp_ui_main_MainViewModel2;
 
       @KeepFieldType
-      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
+      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -664,6 +665,8 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
 
     private Provider<Gson> provideGsonProvider;
 
+    private Provider<UploadCountStore> uploadCountStoreProvider;
+
     private Provider<RecordingRepository> recordingRepositoryProvider;
 
     private Provider<UploadWorker_AssistedFactory> uploadWorker_AssistedFactoryProvider;
@@ -689,6 +692,7 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
       this.provideRecordingDaoProvider = DoubleCheck.provider(new SwitchingProvider<RecordingDao>(singletonCImpl, 2));
       this.googleDriveHelperProvider = DoubleCheck.provider(new SwitchingProvider<GoogleDriveHelper>(singletonCImpl, 4));
       this.provideGsonProvider = DoubleCheck.provider(new SwitchingProvider<Gson>(singletonCImpl, 5));
+      this.uploadCountStoreProvider = DoubleCheck.provider(new SwitchingProvider<UploadCountStore>(singletonCImpl, 6));
       this.recordingRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<RecordingRepository>(singletonCImpl, 1));
       this.uploadWorker_AssistedFactoryProvider = SingleCheck.provider(new SwitchingProvider<UploadWorker_AssistedFactory>(singletonCImpl, 0));
     }
@@ -742,7 +746,7 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
           };
 
           case 1: // com.thesis.babycryapp.data.repository.RecordingRepository 
-          return (T) new RecordingRepository(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.provideRecordingDaoProvider.get(), singletonCImpl.googleDriveHelperProvider.get(), singletonCImpl.provideGsonProvider.get());
+          return (T) new RecordingRepository(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.provideRecordingDaoProvider.get(), singletonCImpl.googleDriveHelperProvider.get(), singletonCImpl.provideGsonProvider.get(), singletonCImpl.uploadCountStoreProvider.get());
 
           case 2: // com.thesis.babycryapp.data.local.RecordingDao 
           return (T) AppModule_ProvideRecordingDaoFactory.provideRecordingDao(singletonCImpl.provideDatabaseProvider.get());
@@ -755,6 +759,9 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
 
           case 5: // com.google.gson.Gson 
           return (T) AppModule_ProvideGsonFactory.provideGson();
+
+          case 6: // com.thesis.babycryapp.data.local.UploadCountStore 
+          return (T) new UploadCountStore(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

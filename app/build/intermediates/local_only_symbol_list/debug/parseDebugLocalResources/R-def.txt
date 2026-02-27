@@ -27,6 +27,8 @@ drawable circle_green
 drawable circle_red
 drawable circle_yellow
 drawable ic_baby_cry
+drawable ic_launcher_background
+drawable ic_launcher_foreground
 drawable ic_microphone
 drawable ic_recordings
 drawable ic_settings
@@ -46,7 +48,6 @@ id btnSignIn
 id btnSignOut
 id btnSleepy
 id btnUnknown
-id btnUpload
 id btnUploadNow
 id cardSignIn
 id cardStatus

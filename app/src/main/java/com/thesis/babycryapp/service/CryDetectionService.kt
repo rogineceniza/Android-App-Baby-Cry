@@ -88,10 +88,36 @@ class CryDetectionService : LifecycleService() {
         const val STATE_MONITORING  = "MONITORING"
         const val STATE_RECORDING   = "RECORDING"
 
-        const val CHANNEL_MONITORING = "cry_monitoring_channel"
-        const val CHANNEL_ALERT      = "cry_alert_channel"
-        const val NOTIF_MONITORING   = 1001
-        const val NOTIF_CRY_ALERT    = 1002
+        const val CHANNEL_MONITORING  = "cry_monitoring_channel"
+        const val CHANNEL_ALERT        = "cry_alert_channel"
+        const val CHANNEL_UPLOAD       = "upload_success_channel"
+        const val NOTIF_MONITORING     = 1001
+        const val NOTIF_CRY_ALERT      = 1002
+        const val NOTIF_UPLOAD_SUCCESS = 1003
+
+        /** Post an "Uploaded to Drive" notification from any context. */
+        fun showUploadSuccessNotification(context: Context, label: String) {
+            val openIntent = android.app.PendingIntent.getActivity(
+                context, NOTIF_UPLOAD_SUCCESS,
+                android.content.Intent(context, com.thesis.babycryapp.ui.main.MainActivity::class.java),
+                android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            val notification = androidx.core.app.NotificationCompat.Builder(context, CHANNEL_UPLOAD)
+                .setContentTitle("☁️ Recording Uploaded!")
+                .setContentText("\"$label\" was successfully uploaded to Google Drive.")
+                .setSmallIcon(com.thesis.babycryapp.R.drawable.ic_recordings)
+                .setContentIntent(openIntent)
+                .setAutoCancel(true)
+                .setPriority(androidx.core.app.NotificationCompat.PRIORITY_DEFAULT)
+                .build()
+            try {
+                androidx.core.app.NotificationManagerCompat.from(context).notify(
+                    NOTIF_UPLOAD_SUCCESS, notification
+                )
+            } catch (e: SecurityException) {
+                timber.log.Timber.w("Upload notification permission not granted")
+            }
+        }
 
         /** WAV recording sample rate — 16 kHz is standard for speech/cry research */
         const val WAV_SAMPLE_RATE = 16000
@@ -558,6 +584,12 @@ class CryDetectionService : LifecycleService() {
             NotificationChannel(CHANNEL_ALERT, "Cry Alerts", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "Alerts when a baby cry is detected"
                 enableVibration(true)
+                setShowBadge(true)
+            }
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_UPLOAD, "Upload Notifications", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = "Notifies when a recording is successfully uploaded to Google Drive"
                 setShowBadge(true)
             }
         )

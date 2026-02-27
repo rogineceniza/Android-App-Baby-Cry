@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import com.thesis.babycryapp.R;
 import com.thesis.babycryapp.databinding.FragmentMonitorBinding;
 import com.thesis.babycryapp.service.CryDetectionService;

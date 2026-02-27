@@ -30,9 +30,6 @@ public final class ItemRecordingBinding implements ViewBinding {
   public final MaterialButton btnPlay;
 
   @NonNull
-  public final MaterialButton btnUpload;
-
-  @NonNull
   public final TextView tvAnnotation;
 
   @NonNull
@@ -46,14 +43,12 @@ public final class ItemRecordingBinding implements ViewBinding {
 
   private ItemRecordingBinding(@NonNull CardView rootView, @NonNull MaterialButton btnAnnotate,
       @NonNull MaterialButton btnDelete, @NonNull MaterialButton btnPlay,
-      @NonNull MaterialButton btnUpload, @NonNull TextView tvAnnotation,
-      @NonNull TextView tvDuration, @NonNull TextView tvTimestamp,
+      @NonNull TextView tvAnnotation, @NonNull TextView tvDuration, @NonNull TextView tvTimestamp,
       @NonNull TextView tvUploadStatus) {
     this.rootView = rootView;
     this.btnAnnotate = btnAnnotate;
     this.btnDelete = btnDelete;
     this.btnPlay = btnPlay;
-    this.btnUpload = btnUpload;
     this.tvAnnotation = tvAnnotation;
     this.tvDuration = tvDuration;
     this.tvTimestamp = tvTimestamp;
@@ -105,12 +100,6 @@ public final class ItemRecordingBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.btnUpload;
-      MaterialButton btnUpload = ViewBindings.findChildViewById(rootView, id);
-      if (btnUpload == null) {
-        break missingId;
-      }
-
       id = R.id.tvAnnotation;
       TextView tvAnnotation = ViewBindings.findChildViewById(rootView, id);
       if (tvAnnotation == null) {
@@ -136,7 +125,7 @@ public final class ItemRecordingBinding implements ViewBinding {
       }
 
       return new ItemRecordingBinding((CardView) rootView, btnAnnotate, btnDelete, btnPlay,
-          btnUpload, tvAnnotation, tvDuration, tvTimestamp, tvUploadStatus);
+          tvAnnotation, tvDuration, tvTimestamp, tvUploadStatus);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

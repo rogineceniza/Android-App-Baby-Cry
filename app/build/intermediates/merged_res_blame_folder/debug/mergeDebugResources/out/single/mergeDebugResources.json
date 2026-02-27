@@ -16,6 +16,10 @@
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\drawable\\ic_microphone.xml"
     },
     {
+        "merged": "com.thesis.babycryapp-debug-65:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.thesis.babycryapp-main-67:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxxhdpi_ic_launcher.png.flat",
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxxhdpi\\ic_launcher.png"
     },
@@ -88,8 +92,8 @@
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-mdpi\\ic_launcher_round.png"
     },
     {
-        "merged": "com.thesis.babycryapp-debug-65:/layout_activity_annotation.xml.flat",
-        "source": "com.thesis.babycryapp-main-67:/layout/activity_annotation.xml"
+        "merged": "com.thesis.babycryapp-debug-65:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.thesis.babycryapp-main-67:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xhdpi_ic_launcher.png.flat",
@@ -120,11 +124,19 @@
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\fragment_recordings.xml"
     },
     {
+        "merged": "com.thesis.babycryapp-debug-65:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.thesis.babycryapp-main-67:/drawable/ic_launcher_background.xml"
+    },
+    {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\mipmap-xxhdpi_ic_launcher.png.flat",
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\mipmap-xxhdpi\\ic_launcher.png"
     },
     {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-debug-65:\\color_nav_item_color.xml.flat",
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\color\\nav_item_color.xml"
+    },
+    {
+        "merged": "com.thesis.babycryapp-debug-65:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.thesis.babycryapp-main-67:/drawable/ic_launcher_foreground.xml"
     }
 ]

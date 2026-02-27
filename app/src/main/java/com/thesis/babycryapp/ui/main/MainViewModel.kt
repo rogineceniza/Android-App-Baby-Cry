@@ -41,8 +41,10 @@ class MainViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(totalRecordings = count)
             }
         }
+        // Use the persistent counter (SharedPreferences) because DB records are deleted
+        // after upload, which would make the DB-based count always return 0.
         viewModelScope.launch {
-            repository.getUploadedCount().collect { count ->
+            repository.getUploadedCountPersistent().collect { count ->
                 _uiState.value = _uiState.value.copy(uploadedRecordings = count)
             }
         }

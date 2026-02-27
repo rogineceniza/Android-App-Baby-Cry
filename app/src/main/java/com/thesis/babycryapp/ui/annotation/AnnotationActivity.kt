@@ -199,15 +199,19 @@ class AnnotationActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 val success = viewModel.uploadNow(cryId)
+                // Guard: activity may be finishing/destroyed by the time the coroutine resumes
+                if (isFinishing || isDestroyed) return@launch
                 if (success) {
-                    binding.tvUploadStatus.text = "Upload: ✅ Uploaded!"
-                    binding.btnUploadNow.text = "✅ Uploaded!"
-
-                    // Auto-delete local file after successful upload
-                    viewModel.deleteAfterUpload(cryId)
-
-                    // Navigate back after a short delay so user sees the result
-                    android.os.Handler(mainLooper).postDelayed({ navigateToMain() }, 1500)
+                    // Show a clear success popup so the user knows the upload worked
+                    androidx.appcompat.app.AlertDialog.Builder(this@AnnotationActivity)
+                        .setTitle("✅ Uploaded!")
+                        .setMessage("Your recording has been successfully uploaded to Google Drive. Thank you for contributing to the research!")
+                        .setCancelable(false)
+                        .setPositiveButton("Done") { dialog, _ ->
+                            dialog.dismiss()
+                            if (!isFinishing && !isDestroyed) navigateToMain()
+                        }
+                        .show()
                 } else {
                     binding.tvUploadStatus.text = "Upload: ⚠ Failed — will retry later"
                     binding.btnUploadNow.isEnabled = true

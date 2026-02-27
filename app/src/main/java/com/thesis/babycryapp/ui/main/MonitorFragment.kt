@@ -5,8 +5,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.thesis.babycryapp.R
 import com.thesis.babycryapp.databinding.FragmentMonitorBinding
 import com.thesis.babycryapp.service.CryDetectionService
@@ -18,7 +20,10 @@ class MonitorFragment : Fragment() {
 
     private var _binding: FragmentMonitorBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: MainViewModel by viewModels()
+    // Share the Activity's ViewModel — this is the same instance that receives
+    // CryDetectionService broadcasts in MainActivity, and whose observeCounts()
+    // coroutine stays alive for the full Activity lifecycle (not just this fragment).
+    private val viewModel: MainViewModel by activityViewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentMonitorBinding.inflate(inflater, container, false)
@@ -31,9 +36,11 @@ class MonitorFragment : Fragment() {
     }
 
     private fun observeViewModel() {
-        lifecycleScope.launch {
-            viewModel.uiState.collect { state ->
-                updateUI(state)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    updateUI(state)
+                }
             }
         }
     }

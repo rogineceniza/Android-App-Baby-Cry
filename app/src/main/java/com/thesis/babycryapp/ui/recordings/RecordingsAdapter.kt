@@ -2,6 +2,8 @@ package com.thesis.babycryapp.ui.recordings
 
 import android.content.Intent
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -17,8 +19,7 @@ import java.util.*
 
 class RecordingsAdapter(
     private val onAnnotateClick: (RecordingEntity) -> Unit,
-    private val onDeleteClick: (RecordingEntity) -> Unit,
-    private val onUploadClick: (RecordingEntity) -> Unit
+    private val onDeleteClick: (RecordingEntity) -> Unit
 ) : ListAdapter<RecordingEntity, RecordingsAdapter.ViewHolder>(DiffCallback()) {
 
     // Track which item is currently playing
@@ -63,10 +64,7 @@ class RecordingsAdapter(
                 })
             }
 
-            // Upload button — only show if not yet uploaded
-            binding.btnUpload.visibility = if (recording.uploadStatus == UploadStatus.UPLOADED)
-                android.view.View.GONE else android.view.View.VISIBLE
-            binding.btnUpload.setOnClickListener { onUploadClick(recording) }
+
 
             // Delete
             binding.btnDelete.setOnClickListener { onDeleteClick(recording) }
@@ -77,30 +75,47 @@ class RecordingsAdapter(
             if (!file.exists()) return
 
             if (activePlayingId == recording.cryId) {
-                // Stop current
+                // Stop current — button click is always on main thread
                 activePlayer?.stop()
                 activePlayer?.release()
                 activePlayer = null
                 activePlayingId = null
-                notifyDataSetChanged()
+                val pos = currentList.indexOfFirst { it.cryId == recording.cryId }
+                if (pos >= 0) notifyItemChanged(pos)
             } else {
-                // Stop previous
+                // Stop previous player if any
+                val previousId = activePlayingId
                 activePlayer?.stop()
                 activePlayer?.release()
 
-                // Start new
+                // Capture id before entering the listener lambda to avoid races
+                val thisCryId = recording.cryId
+
+                // Start new player
                 activePlayer = MediaPlayer().apply {
                     setDataSource(file.absolutePath)
                     prepare()
                     start()
                     setOnCompletionListener {
-                        activePlayer = null
-                        activePlayingId = null
-                        notifyDataSetChanged()
+                        // Completion fires on a background audio thread — post to main thread
+                        Handler(Looper.getMainLooper()).post {
+                            if (activePlayingId == thisCryId) {
+                                activePlayer = null
+                                activePlayingId = null
+                                val pos = currentList.indexOfFirst { it.cryId == thisCryId }
+                                if (pos >= 0) notifyItemChanged(pos)
+                            }
+                        }
                     }
                 }
+
+                // Refresh previous item (remove ⏸ icon) and new item (show ⏸ icon)
+                val prevPos = currentList.indexOfFirst { it.cryId == previousId }
+                if (prevPos >= 0) notifyItemChanged(prevPos)
+
                 activePlayingId = recording.cryId
-                notifyDataSetChanged()
+                val newPos = currentList.indexOfFirst { it.cryId == recording.cryId }
+                if (newPos >= 0) notifyItemChanged(newPos)
             }
         }
     }
