@@ -5,9 +5,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
@@ -21,16 +23,78 @@ public final class FragmentSettingsBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
+  public final MaterialButton btnResetDefaults;
+
+  @NonNull
   public final MaterialButton btnSignOut;
+
+  @NonNull
+  public final CardView cardDevSettings;
+
+  @NonNull
+  public final SeekBar seekConfirm;
+
+  @NonNull
+  public final SeekBar seekRms;
+
+  @NonNull
+  public final SeekBar seekSilence;
+
+  @NonNull
+  public final SeekBar seekZcrMax;
+
+  @NonNull
+  public final SeekBar seekZcrMin;
 
   @NonNull
   public final TextView tvAccountEmail;
 
-  private FragmentSettingsBinding(@NonNull ScrollView rootView, @NonNull MaterialButton btnSignOut,
-      @NonNull TextView tvAccountEmail) {
+  @NonNull
+  public final TextView tvConfirmValue;
+
+  @NonNull
+  public final TextView tvDevSectionLabel;
+
+  @NonNull
+  public final TextView tvRmsValue;
+
+  @NonNull
+  public final TextView tvSilenceValue;
+
+  @NonNull
+  public final TextView tvVersionInfo;
+
+  @NonNull
+  public final TextView tvZcrMaxValue;
+
+  @NonNull
+  public final TextView tvZcrMinValue;
+
+  private FragmentSettingsBinding(@NonNull ScrollView rootView,
+      @NonNull MaterialButton btnResetDefaults, @NonNull MaterialButton btnSignOut,
+      @NonNull CardView cardDevSettings, @NonNull SeekBar seekConfirm, @NonNull SeekBar seekRms,
+      @NonNull SeekBar seekSilence, @NonNull SeekBar seekZcrMax, @NonNull SeekBar seekZcrMin,
+      @NonNull TextView tvAccountEmail, @NonNull TextView tvConfirmValue,
+      @NonNull TextView tvDevSectionLabel, @NonNull TextView tvRmsValue,
+      @NonNull TextView tvSilenceValue, @NonNull TextView tvVersionInfo,
+      @NonNull TextView tvZcrMaxValue, @NonNull TextView tvZcrMinValue) {
     this.rootView = rootView;
+    this.btnResetDefaults = btnResetDefaults;
     this.btnSignOut = btnSignOut;
+    this.cardDevSettings = cardDevSettings;
+    this.seekConfirm = seekConfirm;
+    this.seekRms = seekRms;
+    this.seekSilence = seekSilence;
+    this.seekZcrMax = seekZcrMax;
+    this.seekZcrMin = seekZcrMin;
     this.tvAccountEmail = tvAccountEmail;
+    this.tvConfirmValue = tvConfirmValue;
+    this.tvDevSectionLabel = tvDevSectionLabel;
+    this.tvRmsValue = tvRmsValue;
+    this.tvSilenceValue = tvSilenceValue;
+    this.tvVersionInfo = tvVersionInfo;
+    this.tvZcrMaxValue = tvZcrMaxValue;
+    this.tvZcrMinValue = tvZcrMinValue;
   }
 
   @Override
@@ -60,9 +124,51 @@ public final class FragmentSettingsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnResetDefaults;
+      MaterialButton btnResetDefaults = ViewBindings.findChildViewById(rootView, id);
+      if (btnResetDefaults == null) {
+        break missingId;
+      }
+
       id = R.id.btnSignOut;
       MaterialButton btnSignOut = ViewBindings.findChildViewById(rootView, id);
       if (btnSignOut == null) {
+        break missingId;
+      }
+
+      id = R.id.cardDevSettings;
+      CardView cardDevSettings = ViewBindings.findChildViewById(rootView, id);
+      if (cardDevSettings == null) {
+        break missingId;
+      }
+
+      id = R.id.seekConfirm;
+      SeekBar seekConfirm = ViewBindings.findChildViewById(rootView, id);
+      if (seekConfirm == null) {
+        break missingId;
+      }
+
+      id = R.id.seekRms;
+      SeekBar seekRms = ViewBindings.findChildViewById(rootView, id);
+      if (seekRms == null) {
+        break missingId;
+      }
+
+      id = R.id.seekSilence;
+      SeekBar seekSilence = ViewBindings.findChildViewById(rootView, id);
+      if (seekSilence == null) {
+        break missingId;
+      }
+
+      id = R.id.seekZcrMax;
+      SeekBar seekZcrMax = ViewBindings.findChildViewById(rootView, id);
+      if (seekZcrMax == null) {
+        break missingId;
+      }
+
+      id = R.id.seekZcrMin;
+      SeekBar seekZcrMin = ViewBindings.findChildViewById(rootView, id);
+      if (seekZcrMin == null) {
         break missingId;
       }
 
@@ -72,7 +178,52 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSettingsBinding((ScrollView) rootView, btnSignOut, tvAccountEmail);
+      id = R.id.tvConfirmValue;
+      TextView tvConfirmValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvConfirmValue == null) {
+        break missingId;
+      }
+
+      id = R.id.tvDevSectionLabel;
+      TextView tvDevSectionLabel = ViewBindings.findChildViewById(rootView, id);
+      if (tvDevSectionLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.tvRmsValue;
+      TextView tvRmsValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvRmsValue == null) {
+        break missingId;
+      }
+
+      id = R.id.tvSilenceValue;
+      TextView tvSilenceValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvSilenceValue == null) {
+        break missingId;
+      }
+
+      id = R.id.tvVersionInfo;
+      TextView tvVersionInfo = ViewBindings.findChildViewById(rootView, id);
+      if (tvVersionInfo == null) {
+        break missingId;
+      }
+
+      id = R.id.tvZcrMaxValue;
+      TextView tvZcrMaxValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvZcrMaxValue == null) {
+        break missingId;
+      }
+
+      id = R.id.tvZcrMinValue;
+      TextView tvZcrMinValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvZcrMinValue == null) {
+        break missingId;
+      }
+
+      return new FragmentSettingsBinding((ScrollView) rootView, btnResetDefaults, btnSignOut,
+          cardDevSettings, seekConfirm, seekRms, seekSilence, seekZcrMax, seekZcrMin,
+          tvAccountEmail, tvConfirmValue, tvDevSectionLabel, tvRmsValue, tvSilenceValue,
+          tvVersionInfo, tvZcrMaxValue, tvZcrMinValue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

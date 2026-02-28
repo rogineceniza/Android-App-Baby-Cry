@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
@@ -20,6 +21,7 @@ import com.thesis.babycryapp.data.repository.RecordingRepository
 import com.thesis.babycryapp.ui.main.MainActivity
 import com.thesis.babycryapp.ui.annotation.AnnotationActivity
 import com.thesis.babycryapp.util.AudioConstants
+import com.thesis.babycryapp.util.DetectionPrefs
 import com.thesis.babycryapp.worker.UploadWorker
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +41,7 @@ class CryDetectionService : LifecycleService() {
 
     // ── Audio ─────────────────────────────────────────────────────────────────
     private var audioRecord: AudioRecord? = null
+    private var echoCanceler: AcousticEchoCanceler? = null
     private var monitoringJob: Job? = null
     private var isMonitoring = false
     private lateinit var audioManager: AudioManager
@@ -199,6 +202,15 @@ class CryDetectionService : LifecycleService() {
         state = State.WARMING_UP
         preBuffer.clear()
 
+        // Load detection thresholds from user-adjustable prefs (Dev Settings)
+        val rmsThreshold    = DetectionPrefs.getRmsThreshold(applicationContext)
+        val zcrMin          = DetectionPrefs.getZcrMin(applicationContext)
+        val zcrMax          = DetectionPrefs.getZcrMax(applicationContext)
+        val confirmWindows  = DetectionPrefs.getConfirmWindows(applicationContext)
+        val silenceWindows  = DetectionPrefs.getSilenceWindows(applicationContext)
+        Timber.d("Detection prefs loaded — RMS=%.4f ZCR=[%.2f,%.2f] confirm=%d silence=%d"
+            .format(rmsThreshold, zcrMin, zcrMax, confirmWindows, silenceWindows))
+
         monitoringJob = lifecycleScope.launch(Dispatchers.IO) {
             try {
                 // ── AudioRecord setup ─────────────────────────────────────────
@@ -214,6 +226,24 @@ class CryDetectionService : LifecycleService() {
                     return@launch
                 }
                 this@CryDetectionService.audioRecord = audioRecord
+
+                // ── Acoustic Echo Cancellation ────────────────────────────────
+                // AEC cancels the phone's own speaker sound out of the microphone
+                // signal at the hardware / DSP level.  This means the app will
+                // always hear the real outside world correctly, even while music,
+                // videos, or other apps are playing through the speaker.
+                if (AcousticEchoCanceler.isAvailable()) {
+                    val aec = AcousticEchoCanceler.create(audioRecord.audioSessionId)
+                    if (aec != null) {
+                        aec.enabled = true
+                        echoCanceler = aec
+                        Timber.d("AcousticEchoCanceler enabled (session ${audioRecord.audioSessionId})")
+                    } else {
+                        Timber.w("AcousticEchoCanceler.create() returned null — proceeding without AEC")
+                    }
+                } else {
+                    Timber.w("AcousticEchoCanceler not available on this device")
+                }
 
                 val recordSampleRate = actualSampleRate
 
@@ -232,6 +262,8 @@ class CryDetectionService : LifecycleService() {
 
                 var consecutiveCryWindows     = 0
                 var consecutiveSilenceWindows = 0
+                val localConfirmWindows  = confirmWindows
+                val localSilenceWindows  = silenceWindows
 
                 val frame = ShortArray(frameSize)
 
@@ -289,36 +321,15 @@ class CryDetectionService : LifecycleService() {
                     // ── Skip detection during warm-up ─────────────────────────
                     if (warmupSamplesLeft > 0) continue
 
-                    // ── Phone audio output guard ───────────────────────────────
-                    // If another app (music player, YouTube, game, etc.) is playing
-                    // audio through the speaker, the microphone will physically pick
-                    // up that sound as acoustic leakage — even with AudioSource.MIC.
-                    // Solution: ask Android if any media is currently active, and
-                    // skip detection entirely if so. We still keep recording audio
-                    // to the WAV file if a cry was already confirmed (so we don't
-                    // cut off an in-progress recording mid-cry).
+                    // ── Phone audio note ──────────────────────────────────────
+                    // AcousticEchoCanceler (set up above) cancels the phone's
+                    // own speaker output from the microphone stream at the DSP
+                    // level.  We no longer skip detection when phone audio is
+                    // active — the mic signal already has the speaker sound
+                    // subtracted, so only real external sounds (e.g. a baby crying)
+                    // reach the detection logic below.
                     if (audioManager.isMusicActive) {
-                        Timber.v("Phone audio active — skipping cry detection this frame")
-                        // If there was a recording triggered just before music started,
-                        // stop it cleanly rather than recording music.
-                        if (state == State.RECORDING) {
-                            consecutiveSilenceWindows++
-                            if (consecutiveSilenceWindows >= SILENCE_WINDOWS) {
-                                consecutiveSilenceWindows = 0
-                                consecutiveCryWindows     = 0
-                                val savedId = finalizeCurrentRecording()
-                                state = State.MONITORING
-                                updateMonitoringNotification("👂 Monitoring for baby cry...", STATE_MONITORING)
-                                broadcastState(STATE_MONITORING, 0f)
-                                savedId?.let { showAnnotationPromptNotification(it) }
-                                Timber.d("Phone audio started during recording — recording stopped")
-                            }
-                        } else {
-                            // Reset cry counter so phone audio can't accumulate toward trigger
-                            consecutiveCryWindows = 0
-                        }
-                        broadcastScore(0f)
-                        continue
+                        Timber.v("Phone audio active — AEC in effect, detection continues normally")
                     }
 
                     // ── Heuristic Baby-Cry Detection ──────────────────────────
@@ -327,14 +338,14 @@ class CryDetectionService : LifecycleService() {
                     // See companion object constants for threshold rationale.
                     val zcr = calculateZeroCrossingRate(frameSlice)
 
-                    val isLoud    = rms > RMS_THRESHOLD     // loud enough to be a cry
-                    val isCryFreq = zcr in ZCR_MIN..ZCR_MAX // frequency in cry band
+                    val isLoud    = rms > rmsThreshold      // loud enough to be a cry
+                    val isCryFreq = zcr in zcrMin..zcrMax   // frequency in cry band
 
                     val isCry = isLoud && isCryFreq
 
                     Timber.v("RMS=%.4f (>%.3f?%s)  ZCR=%.3f (%.2f-%.2f?%s) → isCry=%s"
-                        .format(rms, RMS_THRESHOLD, if (isLoud) "✓" else "✗",
-                                zcr, ZCR_MIN, ZCR_MAX, if (isCryFreq) "✓" else "✗",
+                        .format(rms, rmsThreshold, if (isLoud) "✓" else "✗",
+                                zcr, zcrMin, zcrMax, if (isCryFreq) "✓" else "✗",
                                 isCry))
 
                     // Broadcast score for UI (RMS as 0–1 score)
@@ -347,7 +358,7 @@ class CryDetectionService : LifecycleService() {
                                 consecutiveCryWindows++
                                 consecutiveSilenceWindows = 0
                                 // Timber.d("CRY window ${consecutiveCryWindows}/${CONFIRM_WINDOWS}")
-                                if (consecutiveCryWindows >= CONFIRM_WINDOWS) {
+                                if (consecutiveCryWindows >= localConfirmWindows) {
                                     consecutiveCryWindows = 0
                                     state = State.RECORDING
                                     startNewRecording()
@@ -369,7 +380,7 @@ class CryDetectionService : LifecycleService() {
                                 // Timber.d("Silence window ${consecutiveSilenceWindows}/${SILENCE_WINDOWS}")
                                 
                                 // Enforce stop after silence
-                                if (consecutiveSilenceWindows >= SILENCE_WINDOWS) {
+                                if (consecutiveSilenceWindows >= localSilenceWindows) {
                                     consecutiveSilenceWindows = 0
                                     consecutiveCryWindows     = 0
                                     val savedId = finalizeCurrentRecording()
@@ -461,6 +472,8 @@ class CryDetectionService : LifecycleService() {
         isMonitoring = false
         monitoringJob?.cancel()
         if (wavWriter?.isOpen() == true) finalizeCurrentRecording()
+        echoCanceler?.release()
+        echoCanceler = null
         Timber.d("Monitoring stopped")
     }
 

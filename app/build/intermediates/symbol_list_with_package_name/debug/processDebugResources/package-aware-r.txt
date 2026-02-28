@@ -3363,6 +3363,7 @@ id btnGas
 id btnHunger
 id btnPain
 id btnPlay
+id btnResetDefaults
 id btnSaveCustom
 id btnSignIn
 id btnSignOut
@@ -3373,6 +3374,7 @@ id buttonPanel
 id cache_measures
 id callMeasure
 id cancel_button
+id cardDevSettings
 id cardSignIn
 id cardStatus
 id cardTips
@@ -3686,6 +3688,11 @@ id search_mag_icon
 id search_plate
 id search_src_text
 id search_voice_btn
+id seekConfirm
+id seekRms
+id seekSilence
+id seekZcrMax
+id seekZcrMin
 id select_dialog_listview
 id selected
 id selection_type
@@ -3786,13 +3793,17 @@ id transition_transform
 id triangle
 id tvAccountEmail
 id tvAnnotation
+id tvConfirmValue
 id tvCount
 id tvCryScore
 id tvCurrentLabel
 id tvCustomHint
+id tvDevSectionLabel
 id tvDuration
 id tvEmpty
 id tvNoiseLevel
+id tvRmsValue
+id tvSilenceValue
 id tvStatus
 id tvSubtitle
 id tvTimestamp
@@ -3800,6 +3811,9 @@ id tvTitle
 id tvTotalCount
 id tvUploadStatus
 id tvUploadedCount
+id tvVersionInfo
+id tvZcrMaxValue
+id tvZcrMinValue
 id unchecked
 id uniform
 id unlabeled

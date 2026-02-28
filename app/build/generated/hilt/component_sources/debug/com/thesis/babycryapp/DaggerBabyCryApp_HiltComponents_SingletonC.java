@@ -460,20 +460,20 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
+      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
 
       static String com_thesis_babycryapp_ui_main_MainViewModel = "com.thesis.babycryapp.ui.main.MainViewModel";
 
-      static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
+      static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
 
       @KeepFieldType
-      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
+      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
 
       @KeepFieldType
       MainViewModel com_thesis_babycryapp_ui_main_MainViewModel2;
 
       @KeepFieldType
-      AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
+      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
     }
   }
 
@@ -522,18 +522,18 @@ public final class DaggerBabyCryApp_HiltComponents_SingletonC {
     private static final class LazyClassKeyProvider {
       static String com_thesis_babycryapp_ui_annotation_AnnotationViewModel = "com.thesis.babycryapp.ui.annotation.AnnotationViewModel";
 
-      static String com_thesis_babycryapp_ui_main_MainViewModel = "com.thesis.babycryapp.ui.main.MainViewModel";
-
       static String com_thesis_babycryapp_ui_recordings_RecordingsViewModel = "com.thesis.babycryapp.ui.recordings.RecordingsViewModel";
+
+      static String com_thesis_babycryapp_ui_main_MainViewModel = "com.thesis.babycryapp.ui.main.MainViewModel";
 
       @KeepFieldType
       AnnotationViewModel com_thesis_babycryapp_ui_annotation_AnnotationViewModel2;
 
       @KeepFieldType
-      MainViewModel com_thesis_babycryapp_ui_main_MainViewModel2;
+      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
 
       @KeepFieldType
-      RecordingsViewModel com_thesis_babycryapp_ui_recordings_RecordingsViewModel2;
+      MainViewModel com_thesis_babycryapp_ui_main_MainViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {

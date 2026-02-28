@@ -1,7 +1,7 @@
 [
     {
-        "merged": "com.thesis.babycryapp-mergeDebugResources-64:/layout/item_recording.xml",
-        "source": "com.thesis.babycryapp-main-67:/layout/item_recording.xml"
+        "merged": "com.thesis.babycryapp-mergeDebugResources-64:/layout/fragment_settings.xml",
+        "source": "com.thesis.babycryapp-main-67:/layout/fragment_settings.xml"
     },
     {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\fragment_settings.xml",
@@ -12,16 +12,16 @@
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\activity_main.xml"
     },
     {
+        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\item_recording.xml",
+        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\item_recording.xml"
+    },
+    {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\activity_annotation.xml",
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\activity_annotation.xml"
     },
     {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\fragment_recordings.xml",
         "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\fragment_recordings.xml"
-    },
-    {
-        "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\item_recording.xml",
-        "source": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-main-67:\\layout\\item_recording.xml"
     },
     {
         "merged": "C:\\Users\\roger\\.gradle\\daemon\\8.7\\com.thesis.babycryapp-mergeDebugResources-64:\\layout\\fragment_monitor.xml",
